@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMP2 SETUP BIBLE - The Prototype Engineering Encyclopedia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #10b981;
+            --accent: #f1faee;
+            --bg: #0a192f;
+            --card-bg: #112240;
+            --text: #ccd6f6;
+            --text-dim: #8892b0;
+            --border: #233554;
+            --gold: #ffd700;
+            --danger: #ff4d4d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+            }
+            .no-print {
+                display: none;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+            section {
+                border: none !important;
+                padding: 0 !important;
+            }
+            h1, h2, h3 {
+                color: black !important;
+            }
+            .card {
+                border: 1px solid #ccc !important;
+                background: white !important;
+                color: black !important;
+            }
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, var(--card-bg) 0%, var(--bg) 100%);
+            border-bottom: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: 'PROTOTYPE';
+            position: absolute;
+            font-size: 20rem;
+            font-weight: 900;
+            color: rgba(0, 242, 255, 0.03);
+            z-index: 0;
+            white-space: nowrap;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: var(--bg);
+            padding: 0.25rem 1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            border-radius: 2px;
+        }
+
+        h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.85;
+            margin-bottom: 1rem;
+            letter-spacing: -3px;
+        }
+
+        h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION --- */
+        .toc {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            margin: 4rem 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .toc h2 {
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .toc a {
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc a::before {
+            content: '>';
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .toc a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        section {
+            margin-bottom: 8rem;
+            scroll-margin-top: 100px;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        h2::before {
+            content: '';
+            width: 12px;
+            height: 50px;
+            background: var(--primary);
+            display: inline-block;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin: 2.5rem 0 1rem;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            color: var(--text-dim);
+        }
+
+        strong {
+            color: var(--text);
+        }
+
+        /* --- CARDS & TABLES --- */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .spec-item {
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .spec-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .expert-tip {
+            border-left: 6px solid var(--gold);
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .expert-tip h4 {
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .warning-box {
+            border-left: 6px solid var(--danger);
+            background: rgba(255, 77, 77, 0.05);
+        }
+
+        .warning-box h4 {
+            color: var(--danger);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2.5rem 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: rgba(0, 242, 255, 0.05);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .logic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .logic-item {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 6rem 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .nav-buttons {
+            margin-top: 3rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            border: 2px solid var(--primary);
+            padding: 1.2rem 2.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--bg);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+        }
+
+        .btn-alt {
+            border-color: var(--text-dim);
+            color: var(--text-dim);
+        }
+
+        .btn-alt:hover {
+            border-color: var(--text);
+            color: var(--text);
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .car-display {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(to right, rgba(0,0,0,0.5), transparent), url('https://images.unsplash.com/photo-1542362567-b052d9198642?auto=format&fit=crop&q=80&w=1200') center/cover;
+            border-radius: 12px;
+            margin: 4rem 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .car-info {
+            background: rgba(10, 25, 47, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="no-print">
+        <div class="header-content">
+            <div class="badge">LMP2 Engineering Standards</div>
+            <h1>LMP2 <span>Bible</span></h1>
+            <p class="subtitle">The definitive technical archive for the Dallara P217 and high-downforce prototype dynamics.</p>
+            <div class="nav-buttons">
+                <a href="#toc" class="btn">Initialize Systems</a>
+                <a href="#manual" class="btn btn-alt">Official Manual</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div id="toc" class="toc">
+            <h2>System Directory</h2>
+            <ul>
+                <li><a href="#manual">00. Dallara P217 Specifications</a></li>
+                <li><a href="#aero">01. Aerodynamics & Platform Control</a></li>
+                <li><a href="#heave">02. Heave Elements (3rd Springs)</a></li>
+                <li><a href="#mechanical">03. Mechanical Balance & ARBs</a></li>
+                <li><a href="#tires">04. Thermal Management & Live Telemetry</a></li>
+                <li><a href="#dampers">05. Transient Response (Dampers)</a></li>
+                <li><a href="#electronics">06. Drivetrain, TC & TPS Maps</a></li>
+                <li><a href="#troubleshooting">07. Handling Diagnosis Matrix</a></li>
+            </ul>
+        </div>
+
+        <!-- SECTION 00 -->
+        <section id="manual">
+            <h2>Dallara P217 Manual</h2>
+            <p>The Dallara P217 is a bespoke Le Mans Prototype 2 (LMP2) chassis designed to compete in international endurance championships. It is a high-downforce precision instrument that rewards technical understanding of aerodynamic stability.</p>
+            
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <span class="spec-label">Engine</span>
+                    <span class="spec-value">Gibson GK-428 V8</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Displacement</span>
+                    <span class="spec-value">4.2 Liters</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Power</span>
+                    <span class="spec-value">540 BHP @ 8,500 RPM</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Weight</span>
+                    <span class="spec-value">950 KG (Dry)</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Transmission</span>
+                    <span class="spec-value">Xtrac 6-Speed Seq</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Aero Kit</span>
+                    <span class="spec-value">Std / Le Mans</span>
+                </div>
+            </div>
+
+            <div class="card warning-box">
+                <h4>Cockpit Logic & Limitations</h4>
+                <p>Unlike GT3 cars, the <strong>Engine Map (ENG)</strong> on the P217 is fixed and cannot be changed by the driver. Focus your in-car adjustments on <strong>Brake Bias</strong> and <strong>Traction Control</strong> levels.</p>
+                <p><strong>Shift Point:</strong> The optimal shift point is approximately <code>8,200 RPM</code>. Look for the blue shift lights on the wheel rim.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 01 -->
+        <section id="aero">
+            <h2>Aerodynamics & Platform</h2>
+            <p>In a prototype, the aerodynamics define the car's personality. The goal is to maximize downforce while keeping the <strong>Aerodynamic Center of Pressure (CoP)</strong> stable across all speed ranges.</p>
+            
+            <h3>Rear Wing & Gurney Flaps</h3>
+            <p>The rear wing is your primary tool for balancing the car in high-speed corners. Adding wing increases rear stability but creates significant drag.</p>
+
+            <h3>Front Dive Planes</h3>
+            <p>Dive planes (Canards) provide a "fine-tune" for front-end downforce. Use these to trim the balance once your rear wing and ride heights are set.</p>
+            
+            <div class="card expert-tip">
+                <h4>The "Le Mans" Configuration</h4>
+                <p>At low-drag tracks like Le Mans, the car uses a specific aerodynamic bodykit. In iRacing, this is automatically applied based on the track. You must adjust your gear ratios and spring rates to account for the significantly higher top speeds and lower downforce levels.</p>
+            </div>
+
+            <div class="logic-grid">
+                <div class="logic-item">
+                    <strong>High Rake (Front ↓ / Rear ↑)</strong>
+                    <p>Aggressive turn-in. The diffuser works harder, but the car becomes nervous under heavy high-speed braking.</p>
+                </div>
+                <div class="logic-item">
+                    <strong>Low Rake (Flat Platform)</strong>
+                    <p>Superior high-speed stability and braking performance. Prone to mid-corner understeer in medium-speed sections.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02 -->
+        <section id="heave">
+            <h2>Heave Elements (3rd Springs)</h2>
+            <p>The most significant difference between GT3 and LMP2 engineering is the <strong>Heave Spring</strong> (or 3rd Element). These control the vertical movement of the car independently of the roll movement.</p>
+            
+            <h3>Why Heave Matters?</h3>
+            <p>As speed increases, aerodynamic load pushes the car down. Without heave springs, the car would "bottom out" on the track. Heave springs allow you to use softer corner springs for mechanical grip while maintaining a stiff vertical platform for aero consistency.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Adjustment</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Front Heave Spring</strong></td>
+                        <td>Stiffen</td>
+                        <td>Prevents front splitter from hitting the ground under braking. Increases high-speed understeer.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rear Heave Spring</strong></td>
+                        <td>Stiffen</td>
+                        <td>Controls rear ride height at speed. Maintains diffuser efficiency. Increases high-speed oversteer.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Packers/Bumpstops</strong></td>
+                        <td>Increase</td>
+                        <td>Creates a "hard stop" for the suspension. Essential for preventing floor damage at maximum aero load.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECTION 03 -->
+        <section id="mechanical">
+            <h2>Mechanical Balance & ARBs</h2>
+            <p>Mechanical grip is dominant in slow-speed sections where aero load is minimal. Anti-Roll Bars (ARBs) are your primary "on-the-fly" balance tool.</p>
+            
+            <div class="card">
+                <strong>ARB Logic for Prototypes:</strong>
+                <ul>
+                    <li><strong>Stiffen Front ARB:</strong> Reduces front roll, increases understeer, makes turn-in more "direct."</li>
+                    <li><strong>Soften Front ARB:</strong> Increases front roll and grip. Improves turn-in but can make the car feel "lazy."</li>
+                    <li><strong>Stiffen Rear ARB:</strong> Increases rear rotation. Helps the car "pivot" in slow corners but risks snap oversteer.</li>
+                    <li><strong>Soften Rear ARB:</strong> Improves traction out of slow corners. Stabilizes the rear end.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECTION 04 -->
+        <section id="tires">
+            <h2>Thermal Management</h2>
+            <p>The P217 cockpit provides <strong>Live Surface Temperatures</strong>. Understanding these is the difference between a podium and a DNF.</p>
+            
+            <h3>The Surface vs. Carcass Conflict</h3>
+            <p>Surface temps (outer layer) react instantly to sliding and braking. Carcass temps (inner) react to pressure and long-term load. </p>
+
+            <div class="card expert-tip">
+                <h4>Reading the Dash</h4>
+                <p>If you see the tires glowing red on the dash during a corner, you are sliding the tire too much. Reduce your steering angle or soften the corresponding ARB. If they are blue, you are not working them hard enough; consider closing brake ducts.</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Ideal Window</th>
+                        <th>Action if High</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hot Pressure</strong></td>
+                        <td>~24.5 - 25.5 PSI</td>
+                        <td>Decrease cold pressure / Open ducts.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Surface Temp</strong></td>
+                        <td>70°C - 100°C</td>
+                        <td>Reduce slip angle / Adjust TC.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Brake Temp</strong></td>
+                        <td>300°C - 700°C</td>
+                        <td>Increase duct size (1-6 range).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECTION 05 -->
+        <section id="dampers">
+            <h2>Transient Response (Dampers)</h2>
+            <p>Dampers control how quickly weight moves. In an LMP2, they are vital for controlling the <strong>pitch</strong> of the car during the transition from braking to corner entry.</p>
+            
+            <div class="logic-grid">
+                <div class="logic-item">
+                    <strong>Slow Dampers (0-50mm/s)</strong>
+                    <p>Driver inputs. If the car feels "wobbly" when you turn the wheel, increase <strong>Slow Rebound</strong>.</p>
+                </div>
+                <div class="logic-item">
+                    <strong>Fast Dampers (>50mm/s)</strong>
+                    <p>Track surface. If the car is launched into the air by kerbs, soften <strong>Fast Bump</strong>.</p>
+                </div>
+            </div>
+
+            <h3>The "Nose Dive" Fix</h3>
+            <p>If the car loses its aero balance the moment you touch the brakes, increase <strong>Front Slow Bump</strong>. This slows down the compression of the front suspension, keeping the aero platform flatter for longer.</p>
+        </section>
+
+        <!-- SECTION 06 -->
+        <section id="electronics">
+            <h2>Drivetrain & Electronics</h2>
+            <p>Prototypes use advanced electronics to manage the 540hp Gibson V8.</p>
+            
+            <h3>Traction Control (TC)</h3>
+            <p>The P217 TC system is highly sophisticated. It features two primary components: <strong>Slip</strong> (how much wheelspin is allowed) and <strong>Gain</strong> (how aggressively the power is cut).</p>
+
+            <h3>TPS Maps (Throttle Shape)</h3>
+            <p>This changes the relationship between your physical pedal and the engine's butterfly valve. 
+            <br><code>Linear:</code> 1:1 relationship. Best for experienced drivers in dry conditions.
+            <br><code>Exponential:</code> Softens the initial touch. Vital for rain or worn tires.</p>
+        </section>
+
+        <!-- SECTION 07 -->
+        <section id="troubleshooting">
+            <h2>Handling Diagnosis Matrix</h2>
+            <p>Use this matrix to solve specific handling deficits during a session.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Symptom</th>
+                        <th>Primary Fix</th>
+                        <th>Secondary Fix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Entry Understeer</strong></td>
+                        <td>Soften Front ARB</td>
+                        <td>Increase Rake (Rear ↑)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mid-Corner Understeer</strong></td>
+                        <td>Increase Front Aero</td>
+                        <td>Soften Front Springs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exit Oversteer</strong></td>
+                        <td>Soften Rear ARB</td>
+                        <td>Increase TC Slip Level</td>
+                    </tr>
+                    <tr>
+                        <td><strong>High-Speed Instability</strong></td>
+                        <td>Increase Rear Wing</td>
+                        <td>Stiffen Heave Springs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Poor Kerb Striking</strong></td>
+                        <td>Soften Fast Bump</td>
+                        <td>Decrease Ride Height (if bottoming)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="no-print" style="text-align: center; background: var(--card-bg); padding: 4rem; border-radius: 12px; border: 1px solid var(--border);">
+            <h3>Engineering Export</h3>
+            <p>Prepare this archive for trackside reference:</p>
+            <ol style="display: inline-block; text-align: left; margin: 2rem 0; color: var(--text);">
+                <li>Press <code>Ctrl + P</code> to open print dialog.</li>
+                <li>Select <strong>Save as PDF</strong>.</li>
+                <li>Ensure <strong>Background Graphics</strong> is enabled.</li>
+                <li>Store in your <code>/SimRacing/Manuals/</code> directory.</li>
+            </ol>
+            <p><em>This document is optimized for 300DPI professional print standards.</em></p>
+        </section>
+
+        <footer>
+            &copy; 2026 LMP2 Setup Bible - Prototype Engineering Division<br>
+            <code style="margin-top: 10px; display: inline-block;">v1.0.2 // DALLARA_P217_REF_SYSTEM</code>
+        </footer>
+    </div>
+
+</body>
+</html>
